@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calogries - Calories Tracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <p class="eyebrow">DAILY NUTRITION</p>
+        <h1>Calogries</h1>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Body and activity</h2>
+          <form id="profile-form">
+            <div class="field-row">
+              <label>Age <input name="age" type="number" min="1" value="30" required /></label>
+              <label>Sex
+                <select name="sex">
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label>Weight (kg) <input name="weightKg" type="number" min="1" step="0.1" value="65" required /></label>
+              <label>Height (cm) <input name="heightCm" type="number" min="1" step="0.1" value="168" required /></label>
+            </div>
+            <div class="field-row">
+              <label>Exercise (min/day) <input name="activityMinutes" type="number" min="0" value="30" /></label>
+              <label>Activity
+                <select name="activityLevel">
+                  <option value="sedentary">Sedentary</option>
+                  <option value="light">Light</option>
+                  <option value="moderate">Moderate</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label>Body goal
+                <select name="goal">
+                  <option value="lose">Lose weight</option>
+                  <option value="maintain" selected>Maintain</option>
+                  <option value="gain">Gain weight</option>
+                </select>
+              </label>
+              <label>Body fat (%) <input name="bodyFat" type="number" min="0" max="100" step="0.1" placeholder="Optional" /></label>
+            </div>
+            <button type="submit">Calculate</button>
+          </form>
+          <div id="nutrition-result" class="result" aria-live="polite"></div>
+        </article>
+
+        <article class="card">
+          <h2>Add food</h2>
+          <form id="food-form">
+            <div class="field-row">
+              <label>Food or ingredient <input name="name" placeholder="Chicken and rice" required /></label>
+              <label>Calories <input name="calories" type="number" min="0" required /></label>
+            </div>
+            <label>Food photo <input name="photo" type="file" accept="image/*" /></label>
+            <button type="submit">Add to today</button>
+          </form>
+          <p id="photo-status" class="muted"></p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Last 7 days</h2>
+        <div id="calorie-chart" class="chart" aria-label="Calories eaten over the last seven days"></div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Meal suggestions</h2>
+          <form id="ingredient-form">
+            <label>Available ingredients
+              <input name="ingredients" placeholder="broccoli, salmon" />
+            </label>
+            <button type="submit">Suggest meals</button>
+          </form>
+          <div id="meal-list"></div>
+        </article>
+
+        <article class="card">
+          <h2>Today's entries</h2>
+          <div id="food-list"></div>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
