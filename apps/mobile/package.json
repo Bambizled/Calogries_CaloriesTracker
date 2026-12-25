@@ -1,0 +1,17 @@
+{
+  "name": "@calogries/mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo/AppEntry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios"
+  },
+  "dependencies": {
+    "expo": "58.1.5",
+    "expo-image-picker": "58.0.10",
+    "react": "19.3.1",
+    "react-native": "0.89.1"
+  }
+}

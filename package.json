@@ -7,7 +7,10 @@
   ],
   "scripts": {
     "test": "node --test packages/shared/test/*.test.js",
-    "web": "python3 -m http.server 4173 --directory apps/web",
+    "web": "python3 -m http.server 4173",
     "mobile": "npm run start --workspace apps/mobile"
+  },
+  "overrides": {
+    "minimatch": "11.0.23"
   }
 }

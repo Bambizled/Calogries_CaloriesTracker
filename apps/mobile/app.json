@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Calogries",
+    "slug": "calogries",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Calogries to select a food photo for calorie estimation."
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.calogries.tracker"
+    },
+    "ios": {
+      "bundleIdentifier": "com.calogries.tracker"
+    }
+  }
+}

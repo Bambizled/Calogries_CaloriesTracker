@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <title>Calogries — Daily nutrition, made clear</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top"><span class="brand-mark">C</span> calogries</a>
+      <span class="today" id="today-label"></span>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">YOUR DAILY NUTRITION COMPANION</p>
+          <h1>Make every meal<br>move you forward.</h1>
+          <p class="hero-copy">Understand your energy needs, build a goal that feels right, and keep track one meal at a time.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="plate"><span>✳</span></div></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Daily summary">
+        <article class="summary-card focus-card">
+          <span class="card-label">TODAY'S CALORIES</span>
+          <strong id="today-total">0</strong>
+          <span class="muted">kcal eaten</span>
+          <div class="progress-track"><span id="calorie-progress"></span></div>
+          <span class="small" id="target-label">Set a profile to get a daily target</span>
+        </article>
+        <article class="summary-card">
+          <span class="card-label">DAILY ENERGY BURN</span>
+          <strong id="burned-total">—</strong>
+          <span class="muted">kcal from Health Connect</span>
+          <button class="text-button" id="health-connect">Connect Health Connect ↗</button>
+          <span class="small" id="health-status" role="status">Available through the Android mobile app.</span>
+        </article>
+        <article class="summary-card">
+          <span class="card-label">YOUR TDEE</span>
+          <strong id="tdee-total">—</strong>
+          <span class="muted">kcal estimated per day</span>
+          <span class="small" id="body-metrics">Add your body metrics below</span>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel profile-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR STARTING POINT</p><h2>Body &amp; goals</h2></div>
+            <span class="step-number">01</span>
+          </div>
+          <p class="section-copy">A few details help us estimate your daily energy and macro targets. You can adjust every number.</p>
+          <form id="profile-form" class="form-grid">
+            <label>Age <span class="input-wrap"><input name="age" type="number" min="13" max="120" placeholder="28"><span>years</span></span></label>
+            <label>Sex for BMR formula
+              <select name="sex"><option value="female">Female</option><option value="male">Male</option></select>
+            </label>
+            <label>Weight <span class="input-wrap"><input name="weightKg" type="number" min="1" step="0.1" placeholder="65"><span>kg</span></span></label>
+            <label>Height <span class="input-wrap"><input name="heightCm" type="number" min="1" step="0.1" placeholder="168"><span>cm</span></span></label>
+            <label>Exercise each day <span class="input-wrap"><input name="activityMinutes" type="number" min="0" step="5" value="0"><span>min</span></span></label>
+            <label>Usual activity
+              <select name="activityLevel">
+                <option value="sedentary">Mostly sitting</option><option value="light">Lightly active</option>
+                <option value="moderate">Moderately active</option><option value="high">Very active</option>
+              </select>
+            </label>
+            <label>Body fat <span class="input-wrap"><input name="bodyFat" type="number" min="0" max="100" step="0.1" placeholder="Optional"><span>%</span></span></label>
+            <label>Skeletal muscle mass <span class="input-wrap"><input name="smm" type="number" min="0" step="0.1" placeholder="Optional"><span>kg</span></span></label>
+            <label>Use your own TDEE <span class="input-wrap"><input name="manualTdee" type="number" min="1" step="1" placeholder="Optional"><span>kcal</span></span></label>
+            <label>Body goal
+              <select name="goal"><option value="lose">Lose weight</option><option value="maintain">Maintain</option><option value="gain">Build weight</option></select>
+            </label>
+            <div class="macro-editor">
+              <p class="field-label">Macro split <span class="muted">change to suit your goal</span></p>
+              <div class="macro-inputs">
+                <label>Protein %<input name="proteinRatio" type="number" min="0" max="100" value="30"></label>
+                <label>Carbs %<input name="carbRatio" type="number" min="0" max="100" value="40"></label>
+                <label>Fat %<input name="fatRatio" type="number" min="0" max="100" value="30"></label>
+              </div>
+            </div>
+            <button class="primary-button full-width" type="submit">Calculate my targets <span>→</span></button>
+          </form>
+          <div id="profile-result" class="result-box" aria-live="polite">Your calorie and macro targets will appear here.</div>
+        </section>
+
+        <div class="right-column">
+          <section class="panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">A LITTLE AT A TIME</p><h2>Log a meal</h2></div><span class="step-number">02</span>
+            </div>
+            <form id="food-form" class="food-form">
+              <label>Food or ingredient<input name="name" placeholder="e.g. oatmeal with banana" required></label>
+              <label>Calories<input name="calories" type="number" min="0" step="1" placeholder="350" required></label>
+              <button class="primary-button" type="submit">Add meal <span>+</span></button>
+            </form>
+            <div class="photo-row">
+              <label class="upload-button" for="meal-photo">↑ Estimate from a food photo</label>
+              <input id="meal-photo" type="file" accept="image/*" hidden>
+              <span class="small" id="photo-status" role="status">AI estimation needs a configured service.</span>
+            </div>
+            <ul class="food-list" id="food-list"></ul>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">YOUR WEEK, AT A GLANCE</p><h2>Calorie history</h2></div><span class="step-number">03</span>
+            </div>
+            <div class="chart" id="history-chart" role="img" aria-label="Calories eaten over the last seven days"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel meal-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">MADE FOR YOUR MACROS</p><h2>Find your next favorite</h2></div><span class="step-number">04</span>
+        </div>
+        <div class="suggestion-toolbar">
+          <p class="section-copy">Simple recipe ideas using your ingredients and daily macro targets.</p>
+          <form id="suggestion-form" class="suggestion-form">
+            <input name="ingredients" placeholder="Add ingredients, e.g. tofu, broccoli">
+            <button class="secondary-button" type="submit">Suggest meals <span>→</span></button>
+          </form>
+        </div>
+        <div id="suggestions" class="recipe-grid"></div>
+      </section>
+      <p class="disclaimer">Estimates are for general tracking only, not medical advice. Connect an AI service or Health Connect adapter for live integrations.</p>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
