@@ -1,0 +1,13 @@
+{
+  "name": "calogries-calories-tracker",
+  "private": true,
+  "workspaces": [
+    "apps/mobile",
+    "packages/shared"
+  ],
+  "scripts": {
+    "test": "node --test packages/shared/test/*.test.js",
+    "web": "python3 -m http.server 4173 --directory apps/web",
+    "mobile": "npm run start --workspace apps/mobile"
+  }
+}
